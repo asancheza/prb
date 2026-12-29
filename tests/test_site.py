@@ -25,7 +25,7 @@ class Document(HTMLParser):
             self.ids.add(attrs["id"])
         for key in ["href", "src"]:
             if key in attrs:
-                self.links.append(attrs[key])
+                self.links.append((tag, attrs[key]))
 
 
 class SiteTests(unittest.TestCase):
@@ -34,10 +34,13 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(set(documents), {"index.html", "guide.html"})
         for name, document in documents.items():
             self.assertEqual(document.language, "en")
-            for link in document.links:
+            for tag, link in document.links:
                 with self.subTest(page=name, link=link):
                     target = urlsplit(link)
-                    self.assertFalse(target.scheme, "The static site should work offline")
+                    if target.scheme:
+                        self.assertEqual(tag, "a", "Assets must remain local for offline use")
+                        self.assertEqual(target.scheme, "https")
+                        continue
                     path = ROOT / unquote(target.path or name)
                     self.assertTrue(path.is_file())
                     if target.fragment:

@@ -4,6 +4,10 @@ A standalone Rust TCP scanner with a keyboard-driven TUI and clean JSON/JSONL
 output. One numeric IPv4/IPv6 target, explicit ports, bounded resources, and
 service identification based on response evidence, not port-number guesses.
 
+[Website](https://alejandrosanchezacosta.com/prb/) /
+[Field guide](https://alejandrosanchezacosta.com/prb/guide.html) /
+[Source](https://github.com/asancheza/prb)
+
 The static website and field guide live in [`docs/`](docs/index.html).
 They use synthetic examples and do not scan anything.
 
@@ -13,6 +17,8 @@ Requires a Rust toolchain supporting edition 2024, a C compiler and CMake for
 the AWS-LC TLS provider.
 
 ```sh
+git clone https://github.com/asancheza/prb.git
+cd prb
 cargo build --release --locked
 ./target/release/prb --help
 # Optional: install from this checkout.
